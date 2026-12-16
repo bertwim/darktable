@@ -6933,6 +6933,10 @@ gboolean dt_exif_xmp_attach_export(const dt_imgid_t imgid,
   }
 }
 
+#define BWVB_NEW_CODE
+#ifdef  BWVB_NEW_CODE
+#include "exif-includexmpwrite.h"
+#else
 // Write XMP sidecar file: returns TRUE in case of errors.
 gboolean dt_exif_xmp_write(const dt_imgid_t imgid,
                            const char *filename,
@@ -7046,6 +7050,7 @@ gboolean dt_exif_xmp_write(const dt_imgid_t imgid,
     return TRUE;
   }
 }
+#endif
 
 dt_colorspaces_color_profile_type_t dt_exif_get_color_space(const uint8_t *data,
                                                             const size_t size)
